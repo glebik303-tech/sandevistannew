@@ -11,7 +11,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -49,7 +49,7 @@ public class SandevistanClient implements ClientModInitializer {
 
         // 3D-модель позвоночника на спине + тело киберпсихоза
         EntityModelLayerRegistry.registerModelLayer(SpineModel.LAYER, SpineModel::createModelData);
-        LivingEntityFeatureRenderEvents.REGISTER_FEATURES.register((type, renderer, helper, context) -> {
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof PlayerEntityRenderer pr) {
                 helper.register(new SpineFeatureRenderer(pr, context.getModelLoader()));
             }
