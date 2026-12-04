@@ -4,7 +4,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.render.LightmapTextureManager;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
@@ -142,7 +141,7 @@ public final class AfterimageRenderer {
                 float f = s.age / (float) s.maxAge;
                 float[] c = gradient(f);
                 float a = 0.62f * Math.min(1f, (1f - f) / 0.18f);
-                model.render(m, vc, LightmapTextureManager.MAX_LIGHT_COORDINATES, OverlayTexture.DEFAULT_UV, c[0], c[1], c[2], a);
+                model.render(m, vc, 0xF000F0, OverlayTexture.DEFAULT_UV, c[0], c[1], c[2], a);
                 m.pop();
             }
             if (consumers instanceof VertexConsumerProvider.Immediate imm) imm.draw(layer);
